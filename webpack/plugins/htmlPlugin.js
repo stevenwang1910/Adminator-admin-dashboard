@@ -22,6 +22,10 @@ const titles = {
   '404': '404',
   '500': '500',
   'basic-table': 'Basic Table',
+  'survey': '调查问卷',
+  'survey-designer': '问卷设计器',
+  'survey-preview': '链接预览',
+  'survey-statistics': '统计分析',
 };
 
 let minify = {
