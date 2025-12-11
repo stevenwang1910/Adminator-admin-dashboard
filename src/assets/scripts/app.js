@@ -26,6 +26,7 @@ import './chat';
 import './email';
 import './googleMaps';
 import './ui';
+import './monitor';
 
 class AdminatorApp {
   constructor() {
