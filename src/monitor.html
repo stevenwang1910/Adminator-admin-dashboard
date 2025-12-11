@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>系统监控与日志中心</title>
+    <style>
+      #loader {
+        transition: all 0.3s ease-in-out;
+        opacity: 1;
+        visibility: visible;
+        position: fixed;
+        height: 100vh;
+        width: 100%;
+        background: #fff;
+        z-index: 90000;
+      }
+
+      #loader.fadeOut {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        top: calc(50% - 20px);
+        left: calc(50% - 20px);
+        background-color: #333;
+        border-radius: 100%;
+        -webkit-animation: sk-scaleout 1.0s infinite ease-in-out;
+        animation: sk-scaleout 1.0s infinite ease-in-out;
+      }
+
+      @-webkit-keyframes sk-scaleout {
+        0% { -webkit-transform: scale(0) }
+        100% {
+          -webkit-transform: scale(1.0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes sk-scaleout {
+        0% {
+          -webkit-transform: scale(0);
+          transform: scale(0);
+        } 100% {
+          -webkit-transform: scale(1.0);
+          transform: scale(1.0);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="app">
+    <!-- @Page Loader -->
+    <div id='loader'>
+      <div class="spinner"></div>
+    </div>
+
+    <script>
+      window.addEventListener('load', function load() {
+        const loader = document.getElementById('loader');
+        setTimeout(function() {
+          loader.classList.add('fadeOut');
+        }, 300);
+      });
+    </script>
+
+    <!-- @App Content -->
+    <div>
+      <!-- #Left Sidebar ==================== -->
+      <div class="sidebar">
+        <div class="sidebar-inner">
+          <!-- ### $Sidebar Header ### -->
+          <div class="sidebar-logo">
+            <div class="peers ai-c fxw-nw">
+              <div class="peer peer-greed">
+                <a class="sidebar-link td-n" href="index.html">
+                  <div class="peers ai-c fxw-nw">
+                    <div class="peer">
+                      <div class="logo">
+                        <img src="assets/static/images/logo.svg" alt="">
+                      </div>
+                    </div>
+                    <div class="peer peer-greed">
+                      <h5 class="lh-1 mB-0 logo-text">Adminator</h5>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="peer">
+                <div class="mobile-toggle sidebar-toggle">
+                  <a href="" class="td-n">
+                    <i class="ti-arrow-circle-left"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ### $Sidebar Menu ### -->
+          <ul class="sidebar-menu scrollable pos-r">
+            <li class="nav-item mT-30">
+              <a class="sidebar-link" href="index.html">
+                <span class="icon-holder">
+                  <i class="c-blue-500 ti-home"></i>
+                </span>
+                <span class="title">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="email.html">
+                <span class="icon-holder">
+                  <i class="c-brown-500 ti-email"></i>
+                </span>
+                <span class="title">Email</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="compose.html">
+                <span class="icon-holder">
+                  <i class="c-blue-500 ti-share"></i>
+                </span>
+                <span class="title">Compose</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="calendar.html">
+                <span class="icon-holder">
+                  <i class="c-deep-orange-500 ti-calendar"></i>
+                </span>
+                <span class="title">Calendar</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="chat.html">
+                <span class="icon-holder">
+                  <i class="c-deep-purple-500 ti-comment-alt"></i>
+                </span>
+                <span class="title">Chat</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="charts.html">
+                <span class="icon-holder">
+                  <i class="c-indigo-500 ti-bar-chart"></i>
+                </span>
+                <span class="title">Charts</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="forms.html">
+                <span class="icon-holder">
+                  <i class="c-light-blue-500 ti-pencil"></i>
+                </span>
+                <span class="title">Forms</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="sidebar-link" href="ui.html">
+                <span class="icon-holder">
+                    <i class="c-pink-500 ti-palette"></i>
+                  </span>
+                <span class="title">UI Elements</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                  <i class="c-orange-500 ti-layout-list-thumb"></i>
+                </span>
+                <span class="title">Tables</span>
+                <span class="arrow">
+                  <i class="ti-angle-right"></i>
+                </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class='sidebar-link' href="basic-table.html">Basic Table</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="datatable.html">Data Table</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                    <i class="c-purple-500 ti-map"></i>
+                  </span>
+                <span class="title">Maps</span>
+                <span class="arrow">
+                    <i class="ti-angle-right"></i>
+                  </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="google-maps.html">Google Map</a>
+                </li>
+                <li>
+                  <a href="vector-maps.html">Vector Map</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                    <i class="c-red-500 ti-files"></i>
+                  </span>
+                <span class="title">Pages</span>
+                <span class="arrow">
+                    <i class="ti-angle-right"></i>
+                  </span>
+              </a>
+              <ul class="dropdown-menu">
+                  <li>
+                      <a class='sidebar-link' href="blank.html">Blank</a>
+                    </li>
+                <li>
+                  <a class='sidebar-link' href="404.html">404</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="500.html">500</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="signin.html">Sign In</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="signup.html">Sign Up</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item active">
+              <a class="sidebar-link" href="monitor.html">
+                <span class="icon-holder">
+                  <i class="c-blue-500 ti-stats-up"></i>
+                </span>
+                <span class="title">系统监控与日志中心</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                  <i class="c-teal-500 ti-view-list-alt"></i>
+                </span>
+                <span class="title">Multiple Levels</span>
+                <span class="arrow">
+                  <i class="ti-angle-right"></i>
+                </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="nav-item dropdown">
+                  <a href="javascript:void(0);">
+                    <span>Menu Item</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a href="javascript:void(0);">
+                    <span>Menu Item</span>
+                    <span class="arrow">
+                      <i class="ti-angle-right"></i>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a href="javascript:void(0);">Menu Item</a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0);">Menu Item</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- #Main ============================ -->
+      <div class="page-container">
+        <!-- ### $Topbar ### -->
+        <div class="header navbar">
+          <div class="header-container">
+            <ul class="nav-left">
+              <li>
+                <a id='sidebar-toggle' class="sidebar-toggle" href="javascript:void(0);">
+                  <i class="ti-menu"></i>
+                </a>
+              </li>
+              <li class="search-box">
+                <a class="search-toggle no-pdd-right" href="javascript:void(0);">
+                  <i class="ti-search"></i>
+                </a>
+                <div class="search-input">
+                  <input class="form-control" type="text" placeholder="Search...">
+                </div>
+              </li>
+            </ul>
+            <ul class="nav-right">
+              <li class="notifications dropdown">
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown">
+                  <i class="ti-bell"></i>
+                  <span class="badge badge-pill badge-danger">3</span>
+                </a>
+                <div class="dropdown-menu">
+                  <div class="notifications-header">
+                    <h6 class="title">Notifications</h6>
+                  </div>
+                  <div class="dropdown-content">
+                    <a href="javascript:void(0);" class="media">
+                      <div class="icon">
+                        <i class="bg-green ti-user"></i>
+                      </div>
+                      <div class="content">
+                        <p class="sub-title">New user registered</p>
+                        <span class="time">2 min ago</span>
+                      </div>
+                    </a>
+                    <a href="javascript:void(0);" class="media">
+                      <div class="icon">
+                        <i class="bg-red ti-files"></i>
+                      </div>
+                      <div class="content">
+                        <p class="sub-title">New file uploaded</p>
+                        <span class="time">1 hour ago</span>
+                      </div>
+                    </a>
+                    <a href="javascript:void(0);" class="media">
+                      <div class="icon">
+                        <i class="bg-blue ti-shopping-cart"></i>
+                      </div>
+                      <div class="content">
+                        <p class="sub-title">New order received</p>
+                        <span class="time">3 hours ago</span>
+                      </div>
+                    </a>
+                  </div>
+                  <div class="notifications-footer">
+                    <a href="javascript:void(0);">View All</a>
+                  </div>
+                </div>
+              </li>
+              <li class="dropdown">
+                <a class="nav-link dropdown-toggle user-link" href="javascript:void(0);" id="userDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <img src="assets/static/images/logo.png" alt="Profile">
+                  <span class="user-name">John Doe</span>
+                </a>
+                <div class="dropdown-menu" aria-labelledby="userDropdown">
+                  <a class="dropdown-item" href="javascript:void(0);">Profile</a>
+                  <a class="dropdown-item" href="javascript:void(0);">Settings</a>
+                  <a class="dropdown-item" href="javascript:void(0);">Logout</a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- ### $App Screen Content ### -->
+        <main class="main-content bgc-grey-100">
+          <div id="mainContent">
+            <div class="container-fluid">
+              <!-- Page Header -->
+              <div class="page-header">
+                <div class="page-header-title">
+                  <h4>系统监控与日志中心</h4>
+                  <span>实时监控系统状态，管理系统日志</span>
+                </div>
+                <div class="page-header-breadcrumb">
+                  <ul class="breadcrumb-title">
+                    <li class="breadcrumb-item">
+                      <a href="index.html">
+                        <i class="icofont icofont-home"></i>
+                      </a>
+                    </li>
+                    <li class="breadcrumb-item"><a href="#">系统监控</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <!-- End Page Header -->
+              <!-- Page Body -->
+              <div class="page-body">
+                <!-- 系统资源监控模块 -->
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="card">
+                      <div class="card-header">
+                        <h5>系统资源监控</h5>
+                        <div class="card-header-right">
+                          <ul class="list-unstyled card-option">
+                            <li><i class="icofont icofont-simple-left"></i></li>
+                            <li><i class="icofont icofont-refresh"></i></li>
+                            <li><i class="icofont icofont-close-circled"></i></li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="card-block">
+                        <!-- 时间维度选择 -->
+                        <div class="row mb-4">
+                          <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                              <button type="button" class="btn btn-primary active">实时</button>
+                              <button type="button" class="btn btn-secondary">5分钟</button>
+                              <button type="button" class="btn btn-secondary">1小时</button>
+                              <button type="button" class="btn btn-secondary">24小时</button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- 资源监控图表 -->
+                        <div class="row">
+                          <div class="col-sm-12 col-md-4 mb-4">
+                            <div class="card">
+                              <div class="card-header">
+                                <h6>CPU 使用率</h6>
+                              </div>
+                              <div class="card-block">
+                                <div id="cpu-chart" style="height: 200px;"></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-12 col-md-4 mb-4">
+                            <div class="card">
+                              <div class="card-header">
+                                <h6>内存占用率</h6>
+                              </div>
+                              <div class="card-block">
+                                <div id="memory-chart" style="height: 200px;"></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-12 col-md-4 mb-4">
+                            <div class="card">
+                              <div class="card-header">
+                                <h6>网络流量</h6>
+                              </div>
+                              <div class="card-block">
+                                <div id="network-chart" style="height: 200px;"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- 核心服务状态 -->
+                        <div class="row mb-4">
+                          <div class="col-sm-12 col-md-4 mb-4">
+                            <div class="card bgc-green-500">
+                              <div class="card-body">
+                                <div class="row align-items-center">
+                                  <div class="col-8">
+                                    <h5 class="text-white">Web 服务</h5>
+                                    <p class="text-white">运行正常</p>
+                                  </div>
+                                  <div class="col-4 text-right">
+                                    <i class="ti-server text-white" style="font-size: 48px;"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-12 col-md-4 mb-4">
+                            <div class="card bgc-yellow-500">
+                              <div class="card-body">
+                                <div class="row align-items-center">
+                                  <div class="col-8">
+                                    <h5 class="text-white">数据库</h5>
+                                    <p class="text-white">警告 - 连接数过高</p>
+                                  </div>
+                                  <div class="col-4 text-right">
+                                    <i class="ti-database text-white" style="font-size: 48px;"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-sm-12 col-md-4 mb-4">
+                            <div class="card bgc-red-500">
+                              <div class="card-body">
+                                <div class="row align-items-center">
+                                  <div class="col-8">
+                                    <h5 class="text-white">缓存服务</h5>
+                                    <p class="text-white">异常 - 连接失败</p>
+                                  </div>
+                                  <div class="col-4 text-right">
+                                    <i class="ti-cloud text-white" style="font-size: 48px;"></i>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- 日志管理模块 -->
+                <div class="row mt-4">
+                  <div class="col-sm-12">
+                    <div class="card">
+                      <div class="card-header">
+                        <h5>日志管理</h5>
+                        <div class="card-header-right">
+                          <ul class="list-unstyled card-option">
+                            <li><i class="icofont icofont-simple-left"></i></li>
+                            <li><i class="icofont icofont-refresh"></i></li>
+                            <li><i class="icofont icofont-close-circled"></i></li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="card-block">
+                        <!-- 日志搜索与过滤 -->
+                        <div class="row mb-4">
+                          <div class="col-sm-3">
+                            <input type="text" class="form-control" placeholder="关键词搜索">
+                          </div>
+                          <div class="col-sm-2">
+                            <input type="datetime-local" class="form-control">
+                          </div>
+                          <div class="col-sm-2">
+                            <input type="datetime-local" class="form-control">
+                          </div>
+                          <div class="col-sm-2">
+                            <select class="form-control">
+                              <option value="">所有级别</option>
+                              <option value="ERROR">ERROR</option>
+                              <option value="WARN">WARN</option>
+                              <option value="INFO">INFO</option>
+                              <option value="DEBUG">DEBUG</option>
+                            </select>
+                          </div>
+                          <div class="col-sm-3">
+                            <button type="button" class="btn btn-primary mr-2">搜索</button>
+                            <button type="button" class="btn btn-secondary mr-2">重置</button>
+                            <button type="button" class="btn btn-success">导出</button>
+                          </div>
+                        </div>
+                        <!-- 日志级别快速筛选 -->
+                        <div class="row mb-4">
+                          <div class="col-sm-12">
+                            <div class="btn-group" role="group">
+                              <button type="button" class="btn btn-secondary">所有</button>
+                              <button type="button" class="btn btn-danger">ERROR</button>
+                              <button type="button" class="btn btn-warning">WARN</button>
+                              <button type="button" class="btn btn-info">INFO</button>
+                              <button type="button" class="btn btn-primary">DEBUG</button>
+                            </div>
+                          </div>
+                        </div>
+                        <!-- 日志流展示 -->
+                        <div class="row">
+                          <div class="col-sm-12">
+                            <div class="card">
+                              <div class="card-header">
+                                <h6>日志流</h6>
+                                <div class="card-header-right">
+                                  <div class="toggle-switch">
+                                    <label class="switch">
+                                      <input type="checkbox" checked>
+                                      <span class="slider round"></span>
+                                    </label>
+                                    <span>自动刷新</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="card-block p-0">
+                                <div class="table-responsive">
+                                  <table class="table table-hover">
+                                    <thead>
+                                      <tr>
+                                        <th>时间</th>
+                                        <th>级别</th>
+                                        <th>模块</th>
+                                        <th>内容</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr>
+                                        <td>2023-06-01 12:00:00</td>
+                                        <td><span class="badge badge-danger">ERROR</span></td>
+                                        <td>web-server</td>
+                                        <td>数据库连接失败</td>
+                                      </tr>
+                                      <tr>
+                                        <td>2023-06-01 12:01:00</td>
+                                        <td><span class="badge badge-warning">WARN</span></td>
+                                        <td>cache-service</td>
+                                        <td>缓存命中率过低</td>
+                                      </tr>
+                                      <tr>
+                                        <td>2023-06-01 12:02:00</td>
+                                        <td><span class="badge badge-info">INFO</span></td>
+                                        <td>web-server</td>
+                                        <td>用户登录成功</td>
+                                      </tr>
+                                      <tr>
+                                        <td>2023-06-01 12:03:00</td>
+                                        <td><span class="badge badge-primary">DEBUG</span></td>
+                                        <td>api-service</td>
+                                        <td>请求参数: {"id": 123}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Required Js -->
+    <script src="vendor.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

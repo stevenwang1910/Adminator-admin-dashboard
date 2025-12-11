@@ -28,21 +28,14 @@ const
   plugins  = [];
 
 plugins.push(
-  // new webpack.DefinePlugin({
-  //   'process.env': {
-  //     NODE_ENV: JSON.stringify(manifest.NODE_ENV),
-  //   },
-  // }),
+  new webpack.DefinePlugin({
+    'process.env': {
+      NODE_ENV: JSON.stringify(manifest.NODE_ENV),
+    },
+  }),
 
 
-  // new webpack.optimize.CommonsChunkPlugin({
-  //   name: 'vendor',
-  //   filename: manifest.outputFiles.vendor,
-  //   minChunks(module) {
-  //     const { context } = module;
-  //     return context && context.indexOf('node_modules') >= 0;
-  //   },
-  // }),
+
 
   new webpack.ProvidePlugin({
     $: 'jquery',
