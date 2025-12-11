@@ -19,7 +19,7 @@ import './fullcalendar';
 import './masonry';
 import './popover';
 import './scrollbar';
-import './search';
+import './search/index';
 import './skycons';
 import './vectorMaps';
 import './chat';
@@ -32,7 +32,6 @@ class AdminatorApp {
     this.components = new Map();
     this.isInitialized = false;
     this.themeManager = ThemeManager;
-    
     // Initialize when DOM is ready
     DOM.ready(() => {
       this.init();
@@ -538,14 +537,16 @@ class AdminatorApp {
           
         // Close search on escape
         DOM.on(document, 'keydown', (e) => {
-          if (e.key === 'Escape' && searchInput.classList.contains('active')) {
+          if (e.key === 'Escape' && searchInput && searchInput.classList.contains('active')) {
             searchInput.classList.remove('active');
             document.body.classList.remove('search-open');
               
             // Reset icon
-            const searchIcon = newSearchToggle.querySelector('i');
-            if (searchIcon) {
-              searchIcon.className = 'ti-search';
+            if (newSearchToggle) {
+              const searchIcon = newSearchToggle.querySelector('i');
+              if (searchIcon) {
+                searchIcon.className = 'ti-search';
+              }
             }
               
             // Clear input
