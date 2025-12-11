@@ -3,7 +3,24 @@
 // ---------------------
 
 const
-  manifest = require('./manifest');
+  manifest = require('./manifest'),
+  path = require('path'),
+  fs = require('fs');
+
+// Load environment variables from .env.local
+const envPath = path.join(__dirname, '../.env.local');
+if (fs.existsSync(envPath)) {
+  const envContent = fs.readFileSync(envPath, 'utf8');
+  envContent.split('\n').forEach(line => {
+    const trimmedLine = line.trim();
+    if (trimmedLine && !trimmedLine.startsWith('#')) {
+      const [key, ...valueParts] = trimmedLine.split('=');
+      if (key && valueParts.length > 0) {
+        process.env[key.trim()] = valueParts.join('=').trim();
+      }
+    }
+  });
+}
 
 
 // ------------------
@@ -20,7 +37,7 @@ const devServer = {
     watch: true,
   },
   historyApiFallback: true,
-  port: manifest.IS_PRODUCTION ? 3001 : 4000,
+  port: process.env.PORT ? parseInt(process.env.PORT, 10) : (manifest.IS_PRODUCTION ? 3001 : 4000),
   compress: manifest.IS_PRODUCTION,
   client: {
     overlay: true,
