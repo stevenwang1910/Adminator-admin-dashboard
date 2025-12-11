@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>系统监控与日志中心</title>
+    <style>
+      #loader {
+        transition: all 0.3s ease-in-out;
+        opacity: 1;
+        visibility: visible;
+        position: fixed;
+        height: 100vh;
+        width: 100%;
+        background: #fff;
+        z-index: 90000;
+      }
+
+      #loader.fadeOut {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        position: absolute;
+        top: calc(50% - 20px);
+        left: calc(50% - 20px);
+        background-color: #333;
+        border-radius: 100%;
+        -webkit-animation: sk-scaleout 1.0s infinite ease-in-out;
+        animation: sk-scaleout 1.0s infinite ease-in-out;
+      }
+
+      @-webkit-keyframes sk-scaleout {
+        0% { -webkit-transform: scale(0) }
+        100% {
+          -webkit-transform: scale(1.0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes sk-scaleout {
+        0% {
+          -webkit-transform: scale(0);
+          transform: scale(0);
+        } 100% {
+          -webkit-transform: scale(1.0);
+          transform: scale(1.0);
+          opacity: 0;
+        }
+      }
+
+      .monitor-section {
+        margin: 20px 0;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+
+      .monitor-section h2 {
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .chart-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .chart-card {
+        flex: 1;
+        min-width: 300px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+
+      .chart-card h3 {
+        margin-bottom: 15px;
+        color: #555;
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .chart-card canvas {
+        max-width: 100%;
+        height: 200px;
+      }
+
+      .service-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .service-card {
+        flex: 1;
+        min-width: 200px;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        text-align: center;
+      }
+
+      .service-card h3 {
+        margin-bottom: 10px;
+        color: #555;
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .service-card .status {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .status-normal {
+        background-color: #28a745;
+      }
+
+      .status-warning {
+        background-color: #ffc107;
+      }
+
+      .status-error {
+        background-color: #dc3545;
+      }
+
+      .search-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .search-filters .form-group {
+        flex: 1;
+        min-width: 200px;
+      }
+
+      .search-filters label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .search-filters input, .search-filters select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+
+      .search-filters button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .btn-search {
+        background-color: #007bff;
+      }
+
+      .btn-refresh {
+        background-color: #6c757d;
+      }
+
+      .btn-export {
+        background-color: #28a745;
+      }
+
+      .log-list {
+        max-height: 500px;
+        overflow-y: auto;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+
+      .log-item {
+        padding: 10px;
+        margin-bottom: 10px;
+        background-color: #fff;
+        border-radius: 4px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+
+      .log-item .log-time {
+        color: #6c757d;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .log-item .log-content {
+        color: #333;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+
+      .log-item .log-level {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .level-error {
+        background-color: #dc3545;
+      }
+
+      .level-warn {
+        background-color: #ffc107;
+      }
+
+      .level-info {
+        background-color: #17a2b8;
+      }
+
+      .level-debug {
+        background-color: #6c757d;
+      }
+    </style>
+  </head>
+  <body class="app">
+    <div id='loader'>
+      <div class="spinner"></div>
+    </div>
+
+    
+    <script src="/node_modules/chart.js/dist/chart.min.js"></script>
+    <script src="bundle.js"></script>
+    <script>
+      window.addEventListener('load', function load() {
+        const loader = document.getElementById('loader');
+        setTimeout(function() {
+          loader.classList.add('fadeOut');
+        }, 300);
+      });
+
+      window.addEventListener('DOMContentLoaded', function() {
+        const cpuCtx = document.getElementById('cpu-chart').getContext('2d');
+        new Chart(cpuCtx, {
+          type: 'line',
+          data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+            datasets: [{
+              label: 'CPU使用率(%)',
+              data: [25, 35, 45, 60, 50, 30],
+              borderColor: '#007bff',
+              backgroundColor: 'rgba(0, 123, 255, 0.1)',
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100
+              }
+            }
+          }
+        });
+
+        const memoryCtx = document.getElementById('memory-chart').getContext('2d');
+        new Chart(memoryCtx, {
+          type: 'line',
+          data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+            datasets: [{
+              label: '内存占用率(%)',
+              data: [40, 50, 60, 75, 70, 55],
+              borderColor: '#28a745',
+              backgroundColor: 'rgba(40, 167, 69, 0.1)',
+              fill: true,
+              tension: 0.3
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 100
+              }
+            }
+          }
+        });
+
+        const networkCtx = document.getElementById('network-chart').getContext('2d');
+        new Chart(networkCtx, {
+          type: 'bar',
+          data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+            datasets: [{
+              label: '入站流量(MB)',
+              data: [100, 150, 200, 300, 250, 150],
+              backgroundColor: '#17a2b8'
+            }, {
+              label: '出站流量(MB)',
+              data: [50, 75, 100, 150, 125, 75],
+              backgroundColor: '#ffc107'
+            }]
+          },
+          options: {
+            responsive: true,
+            scales: {
+              y: {
+                beginAtZero: true
+              }
+            }
+          }
+        });
+      });
+    </script>
+
+    <div>
+      <div class="sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-logo">
+            <div class="peers ai-c fxw-nw">
+              <div class="peer peer-greed">
+                <a class="sidebar-link td-n" href="index.html">
+                  <div class="peers ai-c fxw-nw">
+                    <div class="peer">
+                      <div class="logo">
+                        <img src="assets/static/images/logo.svg" alt="">
+                      </div>
+                    </div>
+                    <div class="peer peer-greed">
+                      <h5 class="lh-1 mB-0 logo-text">Adminator</h5>
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="peer">
+                <div class="mobile-toggle sidebar-toggle">
+                  <a href="" class="td-n">
+                    <i class="ti-arrow-circle-left"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul class="sidebar-menu scrollable pos-r">
+            <li class="nav-item mT-30">
+              <a class="sidebar-link" href="index.html">
+                <span class="icon-holder">
+                  <i class="c-blue-500 ti-home"></i>
+                </span>
+                <span class="title">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="email.html">
+                <span class="icon-holder">
+                  <i class="c-brown-500 ti-email"></i>
+                </span>
+                <span class="title">Email</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="compose.html">
+                <span class="icon-holder">
+                  <i class="c-blue-500 ti-share"></i>
+                </span>
+                <span class="title">Compose</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="calendar.html">
+                <span class="icon-holder">
+                  <i class="c-deep-orange-500 ti-calendar"></i>
+                </span>
+                <span class="title">Calendar</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="chat.html">
+                <span class="icon-holder">
+                  <i class="c-deep-purple-500 ti-comment-alt"></i>
+                </span>
+                <span class="title">Chat</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="charts.html">
+                <span class="icon-holder">
+                  <i class="c-indigo-500 ti-bar-chart"></i>
+                </span>
+                <span class="title">Charts</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="forms.html">
+                <span class="icon-holder">
+                  <i class="c-light-blue-500 ti-pencil"></i>
+                </span>
+                <span class="title">Forms</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="sidebar-link" href="ui.html">
+                <span class="icon-holder">
+                    <i class="c-pink-500 ti-palette"></i>
+                  </span>
+                <span class="title">UI Elements</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                  <i class="c-orange-500 ti-layout-list-thumb"></i>
+                </span>
+                <span class="title">Tables</span>
+                <span class="arrow">
+                  <i class="ti-angle-right"></i>
+                </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class='sidebar-link' href="basic-table.html">Basic Table</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="datatable.html">Data Table</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                    <i class="c-purple-500 ti-map"></i>
+                  </span>
+                <span class="title">Maps</span>
+                <span class="arrow">
+                    <i class="ti-angle-right"></i>
+                  </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="google-maps.html">Google Map</a>
+                </li>
+                <li>
+                  <a href="vector-maps.html">Vector Map</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                  <i class="c-red-500 ti-files"></i>
+                </span>
+                <span class="title">Pages</span>
+                <span class="arrow">
+                    <i class="ti-angle-right"></i>
+                  </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a class='sidebar-link' href="blank.html">Blank</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="404.html">404</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="500.html">500</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="signin.html">Sign In</a>
+                </li>
+                <li>
+                  <a class='sidebar-link' href="signup.html">Sign Up</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class='sidebar-link' href="monitor.html">
+                <span class="icon-holder">
+                  <i class="c-teal-500 ti-stats-up"></i>
+                </span>
+                <span class="title">系统监控与日志中心</span>
+              </a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                  <i class="c-teal-500 ti-view-list-alt"></i>
+                </span>
+                <span class="title">Multiple Levels</span>
+                <span class="arrow">
+                  <i class="ti-angle-right"></i>
+                </span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="nav-item dropdown">
+                  <a href="javascript:void(0);">
+                    <span>Menu Item</span>
+                  </a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a href="javascript:void(0);">
+                    <span>Menu Item</span>
+                    <span class="arrow">
+                      <i class="ti-angle-right"></i>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu">
+                    <li>
+                      <a href="javascript:void(0);">Menu Item</a>
+                    </li>
+                    <li>
+                      <a href="javascript:void(0);">Menu Item</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-container">
+        <div class="header navbar">
+          <div class="header-container">
+            <ul class="nav-left">
+              <li>
+                <a id='sidebar-toggle' class="sidebar-toggle" href="javascript:void(0);">
+                  <i class="ti-menu"></i>
+                </a>
+              </li>
+              <li class="search-box">
+                <a class="search-toggle no-pdd-right" href="javascript:void(0);">
+                  <i class="search-icon ti-search pdd-right-10"></i>
+                  <i class="search-icon-close ti-close pdd-right-10"></i>
+                </a>
+              </li>
+              <li class="search-input">
+                <input class="form-control" type="text" placeholder="Search...">
+              </li>
+            </ul>
+            <ul class="nav-right">
+              <li class="notifications dropdown">
+                <span class="counter bgc-red">3</span>
+                <a href="" class="dropdown-toggle no-after" id="dropdownMenuButton1" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="ti-bell"></i>
+                </a>
+
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                  <li class="pX-20 pY-15 bdB">
+                    <i class="ti-bell pR-10"></i>
+                    <span class="fsz-sm fw-600 c-grey-900">Notifications</span>
+                  </li>
+                  <li>
+                    <ul class="ovY-a pos-r scrollable lis-n p-0 m-0 fsz-sm">
+                      <li>
+                        <a href="" class='peers fxw-nw td-n p-20 bdB c-grey-800 cH-blue bgcH-grey-100'>
+                          <div class="peer mR-15">
+                            <img class="w-3r bdrs-50p" src="https://randomuser.me/api/portraits/men/1.jpg" alt="">
+                          </div>
+                          <div class="peer peer-greed">
+                            <span>
+                              <span class="fw-500">John Doe</span>
+                              <span class="c-grey-600">liked your <span class="text-dark">post</span>
+                              </span>
+                            </span>
+                            <p class="m-0">
+                              <small class="fsz-xs">5 mins ago</small>
+                            </p>
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="" class='peers fxw-nw td-n p-20 bdB c-grey-800 cH-blue bgcH-grey-100'>
+                          <div class="peer mR-15">
+                            <img class="w-3r bdrs-50p" src="https://randomuser.me/api/portraits/men/2.jpg" alt="">
+                          </div>
+                          <div class="peer peer-greed">
+                            <span>
+                              <span class="fw-500">Moo Doe</span>
+                              <span class="c-grey-600">liked your <span class="text-dark">cover image</span>
+                              </span>
+                            </span>
+                            <p class="m-0">
+                              <small class="fsz-xs">7 mins ago</small>
+                            </p>
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="" class='peers fxw-nw td-n p-20 bdB c-grey-800 cH-blue bgcH-grey-100'>
+                          <div class="peer mR-15">
+                            <img class="w-3r bdrs-50p" src="https://randomuser.me/api/portraits/men/3.jpg" alt="">
+                          </div>
+                          <div class="peer peer-greed">
+                            <span>
+                              <span class="fw-500">Lee Doe</span>
+                              <span class="c-grey-600">commented on your <span class="text-dark">video</span>
+                              </span>
+                            </span>
+                            <p class="m-0">
+                              <small class="fsz-xs">10 mins ago</small>
+                            </p>
+                          </div>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="pX-20 pY-15 ta-c bdT">
+                    <span>
+                      <a href="" class="c-grey-600 cH-blue fsz-sm td-n">View All Notifications <i class="ti-angle-right fsz-xs mL-10"></i></a>
+                    </span>
+                  </li>
+                </ul>
+              </li>
+              <li class="notifications dropdown">
+                <span class="counter bgc-blue">3</span>
+                <a href="" class="dropdown-toggle no-after" data-bs-toggle="dropdown">
+                  <i class="ti-email"></i>
+                </a>
+
+                <ul class="dropdown-menu">
+                  <li class="pX-20 pY-15 bdB">
+                    <i class="ti-email pR-10"></i>
+                    <span class="fsz-sm fw-600 c-grey-900">Emails</span>
+                  </li>
+                  <li>
+                    <ul class="ovY-a pos-r scrollable lis-n p-0 m-0 fsz-sm">
+                      <li>
+                        <a href="" class='peers fxw-nw td-n p-20 bdB c-grey-800 cH-blue bgcH-grey-100'>
+                          <div class="peer mR-15">
+                            <img class="w-3r bdrs-50p" src="https://randomuser.me/api/portraits/men/1.jpg" alt="">
+                          </div>
+                          <div class="peer peer-greed">
+                            <div>
+                              <div class="peers jc-sb fxw-nw mB-5">
+                                <div class="peer">
+                                  <p class="fw-500 mB-0">John Doe</p>
+                                </div>
+                                <div class="peer">
+                                  <small class="fsz-xs">5 mins ago</small>
+                                </div>
+                              </div>
+                              <span class="c-grey-600 fsz-sm">
+                                Want to create your own customized data generator for your app...
+                              </span>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="" class='peers fxw-nw td-n p-20 bdB c-grey-800 cH-blue bgcH-grey-100'>
+                          <div class="peer mR-15">
+                            <img class="w-3r bdrs-50p" src="https://randomuser.me/api/portraits/men/2.jpg" alt="">
+                          </div>
+                          <div class="peer peer-greed">
+                            <div>
+                              <div class="peers jc-sb fxw-nw mB-5">
+                                <div class="peer">
+                                  <p class="fw-500 mB-0">Moo Doe</p>
+                                </div>
+                                <div class="peer">
+                                  <small class="fsz-xs">15 mins ago</small>
+                                </div>
+                              </div>
+                              <span class="c-grey-600 fsz-sm">
+                                Want to create your own customized data generator for your app...
+                              </span>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="" class='peers fxw-nw td-n p-20 bdB c-grey-800 cH-blue bgcH-grey-100'>
+                          <div class="peer mR-15">
+                            <img class="w-3r bdrs-50p" src="https://randomuser.me/api/portraits/men/3.jpg" alt="">
+                          </div>
+                          <div class="peer peer-greed">
+                            <div>
+                              <div class="peers jc-sb fxw-nw mB-5">
+                                <div class="peer">
+                                  <p class="fw-500 mB-0">Lee Doe</p>
+                                </div>
+                                <div class="peer">
+                                  <small class="fsz-xs">25 mins ago</small>
+                                </div>
+                              </div>
+                              <span class="c-grey-600 fsz-sm">
+                                Want to create your own customized data generator for your app...
+                              </span>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="pX-20 pY-15 ta-c bdT">
+                    <span>
+                      <a href="email.html" class="c-grey-600 cH-blue fsz-sm td-n">View All Email <i class="fs-xs ti-angle-right mL-10"></i></a>
+                    </span>
+                  </li>
+                </ul>
+              </li>
+              <li class="dropdown">
+                <a href="" class="dropdown-toggle no-after peers fxw-nw ai-c lh-1" data-bs-toggle="dropdown">
+                  <div class="peer mR-10">
+                    <img class="w-2r bdrs-50p" src="https://randomuser.me/api/portraits/men/10.jpg" alt="">
+                  </div>
+                  <div class="peer">
+                    <span class="fsz-sm c-grey-900">John Doe</span>
+                  </div>
+                </a>
+                <ul class="dropdown-menu fsz-sm">
+                  <li>
+                    <a href="" class="d-b td-n pY-5 bgcH-grey-100 c-grey-700">
+                      <i class="ti-settings mR-10"></i>
+                      <span>Setting</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="" class="d-b td-n pY-5 bgcH-grey-100 c-grey-700">
+                      <i class="ti-user mR-10"></i>
+                      <span>Profile</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="email.html" class="d-b td-n pY-5 bgcH-grey-100 c-grey-700">
+                      <i class="ti-email mR-10"></i>
+                      <span>Messages</span>
+                    </a>
+                  </li>
+                  <li role="separator" class="divider"></li>
+                  <li>
+                    <a href="" class="d-b td-n pY-5 bgcH-grey-100 c-grey-700">
+                      <i class="ti-power-off mR-10"></i>
+                      <span>Logout</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <main class='main-content bgc-grey-100'>
+          <div id='mainContent'>
+            <div class="row gap-20">
+              <div class="col-12">
+                <div class="bgc-white p-20 bd">
+                  <h6 class="c-grey-900">系统资源监控</h6>
+                  <div class="row gap-20 mT-30">
+                    <div class="col-md-4">
+                      <div class="bgc-white p-20 bd">
+                        <h6 class="c-grey-900">CPU使用率</h6>
+                        <div class="mT-30">
+                          <canvas id="cpu-chart" height="220"></canvas>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="bgc-white p-20 bd">
+                        <h6 class="c-grey-900">内存占用率</h6>
+                        <div class="mT-30">
+                          <canvas id="memory-chart" height="220"></canvas>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="bgc-white p-20 bd">
+                        <h6 class="c-grey-900">网络流量</h6>
+                        <div class="mT-30">
+                          <canvas id="network-chart" height="220"></canvas>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row gap-20 mT-30">
+                    <div class="col-md-12">
+                      <div class="bgc-white p-20 bd">
+                        <h6 class="c-grey-900">服务运行状态</h6>
+                        <div class="row gap-20 mT-20">
+                          <div class="col-md-3">
+                            <div class="bgc-green-50 p-20 bd">
+                              <div class="peers ai-c jc-sb">
+                                <div class="peer">
+                                  <span class="c-green-500 ti-server"></span>
+                                </div>
+                                <div class="peer">
+                                  <span class="c-green-500 fw-600">正常</span>
+                                </div>
+                              </div>
+                              <div class="mT-20">
+                                <p class="c-grey-900">API服务</p>
+                                <p class="fsz-sm c-grey-600">响应时间: 20ms</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-3">
+                            <div class="bgc-green-50 p-20 bd">
+                              <div class="peers ai-c jc-sb">
+                                <div class="peer">
+                                  <span class="c-green-500 ti-database"></span>
+                                </div>
+                                <div class="peer">
+                                  <span class="c-green-500 fw-600">正常</span>
+                                </div>
+                              </div>
+                              <div class="mT-20">
+                                <p class="c-grey-900">数据库服务</p>
+                                <p class="fsz-sm c-grey-600">连接数: 120</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-3">
+                            <div class="bgc-yellow-50 p-20 bd">
+                              <div class="peers ai-c jc-sb">
+                                <div class="peer">
+                                  <span class="c-yellow-500 ti-cloud"></span>
+                                </div>
+                                <div class="peer">
+                                  <span class="c-yellow-500 fw-600">警告</span>
+                                </div>
+                              </div>
+                              <div class="mT-20">
+                                <p class="c-grey-900">缓存服务</p>
+                                <p class="fsz-sm c-grey-600">命中率: 85%</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="col-md-3">
+                            <div class="bgc-red-50 p-20 bd">
+                              <div class="peers ai-c jc-sb">
+                                <div class="peer">
+                                  <span class="c-red-500 ti-lock"></span>
+                                </div>
+                                <div class="peer">
+                                  <span class="c-red-500 fw-600">异常</span>
+                                </div>
+                              </div>
+                              <div class="mT-20">
+                                <p class="c-grey-900">认证服务</p>
+                                <p class="fsz-sm c-grey-600">连接超时</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="bgc-white p-20 bd">
+                  <h6 class="c-grey-900">日志管理</h6>
+                  <div class="row gap-20 mT-20">
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label for="search-keyword">关键词</label>
+                        <input type="text" class="form-control" id="search-keyword" placeholder="输入搜索关键词">
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label for="time-range">时间范围</label>
+                        <select class="form-control" id="time-range">
+                          <option value="1h">最近1小时</option>
+                          <option value="6h">最近6小时</option>
+                          <option value="24h">最近24小时</option>
+                          <option value="7d">最近7天</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label for="log-level">日志级别</label>
+                        <select class="form-control" id="log-level">
+                          <option value="all">全部</option>
+                          <option value="error">ERROR</option>
+                          <option value="warn">WARN</option>
+                          <option value="info">INFO</option>
+                          <option value="debug">DEBUG</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="col-md-3">
+                      <div class="form-group">
+                        <label for="log-action">操作</label>
+                        <div class="d-flex gap-10">
+                          <button class="btn btn-primary" id="search-btn">搜索</button>
+                          <button class="btn btn-secondary" id="refresh-btn">刷新</button>
+                          <button class="btn btn-success" id="export-btn">导出</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row gap-20 mT-20">
+                    <div class="col-md-12">
+                      <div class="bgc-grey-100 p-20 bd">
+                        <div class="peers ai-c jc-sb">
+                          <div class="peer">
+                            <span class="c-grey-600 fsz-sm">实时日志流</span>
+                          </div>
+                          <div class="peer">
+                            <div class="custom-control custom-switch">
+                              <input type="checkbox" class="custom-control-input" id="auto-refresh" checked>
+                              <label class="custom-control-label" for="auto-refresh">自动刷新</label>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="mT-20">
+                          <div class="log-container bgc-white p-20 bd" style="height: 400px; overflow-y: scroll;">
+                            <div class="log-item error">
+                              <span class="fsz-xs c-grey-600">2023-10-25 14:30:00</span>
+                              <span class="fw-600 c-red-500">ERROR</span>
+                              <span class="fsz-sm">数据库连接失败</span>
+                            </div>
+                            <div class="log-item warn">
+                              <span class="fsz-xs c-grey-600">2023-10-25 14:29:50</span>
+                              <span class="fw-600 c-yellow-500">WARN</span>
+                              <span class="fsz-sm">缓存命中率过低</span>
+                            </div>
+                            <div class="log-item info">
+                              <span class="fsz-xs c-grey-600">2023-10-25 14:29:40</span>
+                              <span class="fw-600 c-blue-500">INFO</span>
+                              <span class="fsz-sm">用户登录成功</span>
+                            </div>
+                            <div class="log-item debug">
+                              <span class="fsz-xs c-grey-600">2023-10-25 14:29:30</span>
+                              <span class="fw-600 c-green-500">DEBUG</span>
+                              <span class="fsz-sm">API请求处理</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="bdT ta-c p-30 lh-0 fsz-sm c-grey-600">
+          <span>Copyright © 2025 Designed by <a href="https://colorlib.com" target="_blank" rel="nofollow noopener noreferrer" title="Colorlib">Colorlib</a>. All rights reserved.</span>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

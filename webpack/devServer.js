@@ -32,10 +32,16 @@ if (fs.existsSync(envPath)) {
  */
 
 const devServer = {
-  static: {
-    directory: manifest.IS_PRODUCTION ? manifest.paths.build : manifest.paths.src,
-    watch: true,
-  },
+  static: [
+    {
+      directory: manifest.IS_PRODUCTION ? manifest.paths.build : manifest.paths.src,
+      watch: true,
+    },
+    {
+      directory: path.join(__dirname, '../node_modules'),
+      publicPath: '/node_modules/',
+    },
+  ],
   historyApiFallback: true,
   port: process.env.PORT ? parseInt(process.env.PORT, 10) : (manifest.IS_PRODUCTION ? 3001 : 4000),
   compress: manifest.IS_PRODUCTION,
