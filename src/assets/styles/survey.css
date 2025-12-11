@@ -1,0 +1,526 @@
+/* 调查问卷模块通用样式 */
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 300px;
+    background-color: #f5f7fa;
+    border-right: 1px solid #e4e7ed;
+    padding: 20px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* 问卷设计器样式 */
+
+.sidebar-header {
+    margin-bottom: 20px;
+}
+
+.sidebar-header h2 {
+    font-size: 20px;
+    margin: 0;
+    color: #303133;
+}
+
+.question-types {
+    margin-bottom: 20px;
+}
+
+.question-types h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #606266;
+}
+
+.type-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.type-btn:hover {
+    background-color: #f5f7fa;
+    border-color: #c0c4cc;
+}
+
+.survey-header {
+    margin-bottom: 20px;
+}
+
+#survey-title {
+    width: 100%;
+    padding: 10px;
+    font-size: 24px;
+    border: none;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #303133;
+}
+
+#survey-description {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: none;
+    margin-bottom: 20px;
+    color: #606266;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.survey-settings {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.setting-group label {
+    font-size: 14px;
+    color: #606266;
+}
+
+.setting-group input, .setting-group select {
+    padding: 8px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.question {
+    padding: 20px;
+    background-color: #ffffff;
+    border: 1px solid #e4e7ed;
+    border-radius: 8px;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.question-title {
+    flex: 1;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    margin-right: 10px;
+    color: #303133;
+}
+
+.question-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.question-actions button {
+    padding: 5px 10px;
+    background-color: #f5f7fa;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.question-actions button:hover {
+    background-color: #e4e7ed;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.option {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.option input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.add-option {
+    padding: 10px;
+    background-color: #f5f7fa;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.add-option:hover {
+    background-color: #e4e7ed;
+}
+
+.rating-settings, .text-settings {
+    margin-bottom: 20px;
+}
+
+/* 链接生成与样式预览样式 */
+
+.link-generator {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.link-generator h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #303133;
+}
+
+.link-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#survey-link {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #dcdfe6;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+#copy-link {
+    padding: 10px 20px;
+    background-color: #67c23a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+#copy-link:hover {
+    background-color: #5eb838;
+}
+
+.qr-code {
+    margin-bottom: 40px;
+}
+
+.qr-code h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #606266;
+}
+
+.qr-code-placeholder {
+    width: 200px;
+    height: 200px;
+    background-color: #ffffff;
+    border: 1px solid #e4e7ed;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+.qr-code-placeholder img {
+    width: 100px;
+    height: 100px;
+}
+
+.qr-code-placeholder p {
+    font-size: 12px;
+    color: #606266;
+    text-align: center;
+}
+
+.style-customizer {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.style-customizer h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #303133;
+}
+
+.style-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.preview-section {
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.preview-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #303133;
+}
+
+.preview-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.preview-buttons button {
+    padding: 10px 20px;
+    background-color: #67c23a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.preview-buttons button:hover {
+    background-color: #5eb838;
+}
+
+.preview-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    background-color: #ffffff;
+    border: 1px solid #e4e7ed;
+    border-radius: 8px;
+}
+
+.preview-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 答卷统计分析样式 */
+
+.filter-section {
+    margin-bottom: 40px;
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.filter-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #303133;
+}
+
+.filter-options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+#apply-filter {
+    padding: 10px 20px;
+    background-color: #67c23a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+#apply-filter:hover {
+    background-color: #5eb838;
+}
+
+.charts-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.chart-container {
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.chart-container h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #606266;
+}
+
+.chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #303133;
+}
+
+.chart-bars {
+    display: flex;
+    gap: 20px;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 200px;
+}
+
+.bar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+}
+
+.bar-value {
+    width: 50px;
+    background-color: #67c23a;
+    border-radius: 4px 4px 0 0;
+    color: #ffffff;
+    text-align: center;
+    padding: 5px;
+}
+
+.bar-label {
+    font-size: 12px;
+    color: #606266;
+}
+
+.pie-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pie-slice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slice-label {
+    font-size: 14px;
+    color: #606266;
+}
+
+.table-section {
+    padding: 20px;
+    background-color: #f5f7fa;
+    border-radius: 8px;
+}
+
+.table-section h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #303133;
+}
+
+#answer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#answer-table th, #answer-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e4e7ed;
+}
+
+#answer-table th {
+    background-color: #ffffff;
+    font-weight: bold;
+    color: #303133;
+}
+
+#answer-table tr:hover {
+    background-color: #f5f7fa;
+}
+
+.view-answer {
+    padding: 6px 12px;
+    background-color: #67c23a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.view-answer:hover {
+    background-color: #5eb838;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.export-buttons button {
+    padding: 10px 20px;
+    background-color: #67c23a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.export-buttons button:hover {
+    background-color: #5eb838;
+}

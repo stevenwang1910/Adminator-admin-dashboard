@@ -8,6 +8,7 @@
 import { DOM } from './utils/dom';
 import DateUtils from './utils/date';
 import ThemeManager from './utils/theme';
+import auth from './utils/auth';
 import Sidebar from './components/Sidebar';
 import ChartComponent from './components/Chart';
 

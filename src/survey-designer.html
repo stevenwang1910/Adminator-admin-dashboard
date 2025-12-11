@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问卷设计器 - Adminator</title>
+    <link rel="stylesheet" href="assets/styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>问卷设计器</h2>
+            </div>
+            <div class="sidebar-content">
+                <div class="question-types">
+                    <h3>题型选择</h3>
+                    <button class="type-btn" data-type="single-choice">单选题</button>
+                    <button class="type-btn" data-type="multiple-choice">多选题</button>
+                    <button class="type-btn" data-type="rating">打分题</button>
+                    <button class="type-btn" data-type="text">文本输入题</button>
+                </div>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="survey-header">
+                <input type="text" id="survey-title" placeholder="问卷标题">
+                <textarea id="survey-description" placeholder="问卷描述"></textarea>
+                <div class="survey-settings">
+                    <div class="setting-group">
+                        <label>开始时间:</label>
+                        <input type="datetime-local" id="start-time">
+                    </div>
+                    <div class="setting-group">
+                        <label>结束时间:</label>
+                        <input type="datetime-local" id="end-time">
+                    </div>
+                </div>
+            </div>
+            <div class="question-list" id="question-list">
+                <!-- 题目将动态添加到这里 -->
+            </div>
+        </div>
+    </div>
+    <script src="assets/scripts/bundle.js"></script>
+<script>
+  // 检查用户权限
+  document.addEventListener('DOMContentLoaded', () => {
+    import('./assets/scripts/utils/auth.js').then(module => {
+      const auth = module.default;
+      if (!auth.hasPermission('survey:design')) {
+        alert('您没有权限访问问卷设计器');
+        window.location.href = 'index.html';
+      }
+    });
+  });
+</script>
+<script src="assets/scripts/survey-designer.js"></script>
+</body>
+</html>

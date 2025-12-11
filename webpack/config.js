@@ -72,11 +72,11 @@ module.exports = {
   // watch: !manifest.IS_PRODUCTION,
   entry,
   mode: manifest.NODE_ENV,
-  // output: {
-  //   path: manifest.paths.build,
-  //   publicPath: '',
-  //   filename: manifest.outputFiles.bundle,
-  // },
+  output: {
+    path: manifest.paths.build,
+    publicPath: '/',
+    filename: manifest.outputFiles.bundle,
+  },
   module: {
     rules,
   },

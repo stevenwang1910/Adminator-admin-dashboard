@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>答卷统计分析 - Adminator</title>
+    <link rel="stylesheet" href="assets/styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-content">
+            <div class="filter-section">
+                <h2>筛选条件</h2>
+                <div class="filter-options">
+                    <div class="option-group">
+                        <label>时间范围:</label>
+                        <input type="date" id="start-date">
+                        <input type="date" id="end-date">
+                    </div>
+                    <div class="option-group">
+                        <label>用户属性:</label>
+                        <select id="user-attribute">
+                            <option value="all">所有用户</option>
+                            <option value="age">年龄</option>
+                            <option value="gender">性别</option>
+                            <option value="region">地区</option>
+                        </select>
+                    </div>
+                    <button id="apply-filter">应用筛选</button>
+                </div>
+            </div>
+            <div class="charts-section">
+                <div class="chart-container">
+                    <h3>单选题分布 (柱状图)</h3>
+                    <div id="bar-chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>单选题占比 (饼图)</h3>
+                    <div id="pie-chart"></div>
+                </div>
+            </div>
+            <div class="table-section">
+                <h2>答卷明细表</h2>
+                <table id="answer-table">
+                    <thead>
+                        <tr>
+                            <th>答卷ID</th>
+                            <th>用户ID</th>
+                            <th>提交时间</th>
+                            <th>得分</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 表格内容将动态添加到这里 -->
+                    </tbody>
+                </table>
+                <div class="export-buttons">
+                    <button id="export-excel">导出Excel</button>
+                    <button id="export-csv">导出CSV</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/scripts/bundle.js"></script>
+<script>
+  // 检查用户权限
+  document.addEventListener('DOMContentLoaded', () => {
+    import('./assets/scripts/utils/auth.js').then(module => {
+      const auth = module.default;
+      if (!auth.hasPermission('survey:analysis')) {
+        alert('您没有权限访问答卷统计分析');
+        window.location.href = 'index.html';
+      }
+    });
+  });
+</script>
+<script src="assets/scripts/survey-analysis.js"></script>
+</body>
+</html>
