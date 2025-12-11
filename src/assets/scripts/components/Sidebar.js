@@ -1,3 +1,5 @@
+import auth from '../utils/auth';
+
 /**
  * Modern Sidebar Component
  * Replaces jQuery-based sidebar functionality with vanilla JavaScript
@@ -22,6 +24,7 @@ class Sidebar {
     this.setupMenuToggle();
     this.setupSidebarToggle();
     this.setActiveLink();
+    this.setupPermissionControl();
   }
 
   /**
@@ -235,6 +238,24 @@ class Sidebar {
    */
   isCollapsed() {
     return this.app ? this.app.classList.contains('is-collapsed') : false;
+  }
+
+  /**
+   * 设置权限控制
+   */
+  setupPermissionControl() {
+    // 检查用户是否有调查问卷权限
+    const hasSurveyPermission = auth.hasPermission('survey:design') || auth.hasPermission('survey:preview') || auth.hasPermission('survey:analysis');
+    
+    // 查找调查问卷菜单
+    const surveyMenus = this.sidebarMenu.querySelectorAll('li.nav-item.dropdown');
+    surveyMenus.forEach(menu => {
+      const menuLink = menu.querySelector('a');
+      if (menuLink && menuLink.textContent.includes("调查问卷")) {
+        // 如果没有权限，隐藏调查问卷菜单；如果有权限，显示菜单
+        menu.style.display = hasSurveyPermission ? 'block' : 'none';
+      }
+    });
   }
 }
 

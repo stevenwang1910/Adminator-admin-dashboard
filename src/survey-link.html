@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>链接生成与样式预览 - Adminator</title>
+    <link rel="stylesheet" href="assets/styles/main.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="main-content">
+            <div class="link-generator">
+                <h2>问卷链接</h2>
+                <div class="link-container">
+                    <input type="text" id="survey-link" readonly>
+                    <button id="copy-link">复制链接</button>
+                </div>
+                <div class="qr-code">
+                    <h3>二维码</h3>
+                    <div id="qr-code-container"></div>
+                </div>
+            </div>
+            <div class="style-customizer">
+                <h2>样式自定义</h2>
+                <div class="style-options">
+                    <div class="option-group">
+                        <label>背景色:</label>
+                        <input type="color" id="bg-color" value="#ffffff">
+                    </div>
+                    <div class="option-group">
+                        <label>字体:</label>
+                        <select id="font-family">
+                            <option value="Arial">Arial</option>
+                            <option value="Microsoft Yahei">Microsoft Yahei</option>
+                            <option value="SimSun">SimSun</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label>主题:</label>
+                        <select id="theme">
+                            <option value="light">浅色</option>
+                            <option value="dark">深色</option>
+                            <option value="blue">蓝色</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="preview-section">
+                <h2>多设备预览</h2>
+                <div class="preview-buttons">
+                    <button id="pc-preview">PC端预览</button>
+                    <button id="mobile-preview">移动端预览</button>
+                </div>
+                <div class="preview-container" id="preview-container">
+                    <!-- 预览内容将动态添加到这里 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/scripts/bundle.js"></script>
+<script>
+  // 检查用户权限
+  document.addEventListener('DOMContentLoaded', () => {
+    import('./assets/scripts/utils/auth.js').then(module => {
+      const auth = module.default;
+      if (!auth.hasPermission('survey:preview')) {
+        alert('您没有权限访问链接生成与样式预览');
+        window.location.href = 'index.html';
+      }
+    });
+  });
+</script>
+<script src="assets/scripts/survey-link.js"></script>
+</body>
+</html>
