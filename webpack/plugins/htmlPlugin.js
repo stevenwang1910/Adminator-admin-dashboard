@@ -22,6 +22,7 @@ const titles = {
   '404': '404',
   '500': '500',
   'basic-table': 'Basic Table',
+  'members': '会员管理',
 };
 
 let minify = {
