@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会员管理 - 电商系统</title>
+
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- 菜单将通过JavaScript动态生成 -->
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h1 class="page-title">会员管理</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">新增会员</button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Search and Filters -->
+            <div class="search-filters">
+                <div class="search-box">
+                    <input type="text" placeholder="搜索会员名称、手机号或邮箱" class="form-control">
+                    <button class="btn btn-search">搜索</button>
+                </div>
+                
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label>会员等级:</label>
+                        <select class="form-control">
+                            <option value="">全部等级</option>
+                            <option value="1">普通会员</option>
+                            <option value="2">银卡会员</option>
+                            <option value="3">金卡会员</option>
+                            <option value="4">钻石会员</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label>注册时间:</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    
+                    <div class="filter-item">
+                        <label>状态:</label>
+                        <select class="form-control">
+                            <option value="">全部状态</option>
+                            <option value="active">正常</option>
+                            <option value="inactive">禁用</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-filter">筛选</button>
+                    <button class="btn btn-reset">重置</button>
+                </div>
+            </div>
+            
+            <!-- Member Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>会员ID</th>
+                            <th>会员名称</th>
+                            <th>手机号</th>
+                            <th>邮箱</th>
+                            <th>会员等级</th>
+                            <th>积分</th>
+                            <th>注册时间</th>
+                            <th>最后登录时间</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1001</td>
+                            <td>张三</td>
+                            <td>13800138001</td>
+                            <td>zhangsan@example.com</td>
+                            <td>钻石会员</td>
+                            <td>12500</td>
+                            <td>2023-01-15</td>
+                            <td>2024-05-20 14:30</td>
+                            <td><span class="status active">正常</span></td>
+                            <td>
+                                <button class="btn btn-view">查看</button>
+                                <button class="btn btn-edit">编辑</button>
+                                <button class="btn btn-delete">删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1002</td>
+                            <td>李四</td>
+                            <td>13900139002</td>
+                            <td>lisi@example.com</td>
+                            <td>金卡会员</td>
+                            <td>8900</td>
+                            <td>2023-02-20</td>
+                            <td>2024-05-19 10:15</td>
+                            <td><span class="status active">正常</span></td>
+                            <td>
+                                <button class="btn btn-view">查看</button>
+                                <button class="btn btn-edit">编辑</button>
+                                <button class="btn btn-delete">删除</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>1003</td>
+                            <td>王五</td>
+                            <td>13700137003</td>
+                            <td>wangwu@example.com</td>
+                            <td>银卡会员</td>
+                            <td>4500</td>
+                            <td>2023-03-10</td>
+                            <td>2024-05-18 16:45</td>
+                            <td><span class="status inactive">禁用</span></td>
+                            <td>
+                                <button class="btn btn-view">查看</button>
+                                <button class="btn btn-edit">编辑</button>
+                                <button class="btn btn-delete">删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="btn btn-prev">上一页</button>
+                <div class="page-numbers">
+                    <button class="btn btn-page active">1</button>
+                    <button class="btn btn-page">2</button>
+                    <button class="btn btn-page">3</button>
+                    <button class="btn btn-page">4</button>
+                    <button class="btn btn-page">5</button>
+                </div>
+                <button class="btn btn-next">下一页</button>
+                <div class="page-info">
+                    共 100 条数据，每页 10 条
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script type="module" src="assets/scripts/app.js"></script>
+  </body>
+</html>

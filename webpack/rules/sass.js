@@ -62,17 +62,15 @@ const loaders = [
   },
 ];
 
-if (manifest.IS_PRODUCTION) {
-  loaders.unshift(ExtractTextPlugin.loader);
-} else {
-  loaders.unshift({
-    loader: 'style-loader',
-  });
-}
-
 const rule = {
-  test: /\.scss$/,
-  use: loaders,
+  test: /\.(scss|css)$/,
+  use: manifest.IS_PRODUCTION ? [ExtractTextPlugin.loader].concat(loaders) : [{
+    loader: 'style-loader',
+    options: {
+      injectType: 'styleTag',
+    },
+  }].concat(loaders),
+  sideEffects: true,
 };
 
 // -----------------

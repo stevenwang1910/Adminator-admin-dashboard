@@ -1,0 +1,272 @@
+/* 会员管理页面样式 */
+
+/* 页面标题 */
+.page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* 头部操作区 */
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* 搜索和筛选区域 */
+.search-filters {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.filter-item label {
+    font-weight: 500;
+    color: #666;
+}
+
+.filter-item select,
+.filter-item input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* 表格容器 */
+.table-container {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background: #f5f5f5;
+}
+
+.data-table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+    color: #666;
+}
+
+/* 状态标签 */
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status.active {
+    background: #c8e6c9;
+    color: #2e7d32;
+}
+
+.status.inactive {
+    background: #ffebee;
+    color: #c62828;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background: #1976d2;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #1565c0;
+}
+
+.btn-search {
+    background: #4caf50;
+    color: #fff;
+}
+
+.btn-search:hover {
+    background: #43a047;
+}
+
+.btn-filter {
+    background: #ff9800;
+    color: #fff;
+}
+
+.btn-filter:hover {
+    background: #fb8c00;
+}
+
+.btn-reset {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-reset:hover {
+    background: #bdbdbd;
+}
+
+.btn-view {
+    background: #2196f3;
+    color: #fff;
+    margin-right: 5px;
+}
+
+.btn-view:hover {
+    background: #1976d2;
+}
+
+.btn-edit {
+    background: #ffeb3b;
+    color: #333;
+    margin-right: 5px;
+}
+
+.btn-edit:hover {
+    background: #fdd835;
+}
+
+.btn-delete {
+    background: #f44336;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background: #d32f2f;
+}
+
+.btn-page {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    margin: 0 2px;
+}
+
+.btn-page.active {
+    background: #1976d2;
+    color: #fff;
+    border-color: #1976d2;
+}
+
+.btn-page:hover {
+    background: #1565c0;
+    color: #fff;
+    border-color: #1565c0;
+}
+
+.btn-prev,
+.btn-next {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    margin: 0 5px;
+}
+
+.btn-prev:hover,
+.btn-next:hover {
+    background: #1976d2;
+    color: #fff;
+    border-color: #1976d2;
+}
+
+/* 分页区域 */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page-numbers {
+    display: flex;
+}
+
+.page-info {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .search-filters {
+        padding: 15px;
+    }
+    
+    .search-box {
+        flex-direction: column;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .pagination {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .page-numbers {
+        margin: 10px 0;
+    }
+}

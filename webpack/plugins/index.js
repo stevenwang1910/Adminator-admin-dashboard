@@ -15,8 +15,4 @@ if (manifest.IS_DEVELOPMENT) {
   plugins.push(require('./dashboardPlugin'));
 }
 
-if (manifest.IS_PRODUCTION) {
-  plugins.push(require('./copyPlugin'));
-}
-
 module.exports = plugins;

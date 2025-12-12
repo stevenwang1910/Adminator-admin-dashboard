@@ -17,6 +17,8 @@
 
 const
   manifest          = require('../manifest'),
+  path              = require('path'),
+  cssNext           = require('postcss-preset-env'),
   ExtractTextPlugin = require('mini-css-extract-plugin');
 
 
@@ -34,6 +36,19 @@ const loaders = [
       importLoaders: 1,
     },
   },
+  {
+    loader: 'postcss-loader',
+    options: {
+      sourceMap: manifest.IS_DEVELOPMENT,
+      postcssOptions: {
+        plugins: [
+          [
+            cssNext(),
+          ],
+        ],
+      },
+    },
+  },
 ];
 
 
@@ -41,28 +56,14 @@ const loaders = [
 // @Merging Production Loaders
 // ---------------------------
 
-if (manifest.IS_PRODUCTION) {
-  rule = {
-    test: /\.css$/,
-    use: [{
-      loader: ExtractTextPlugin.loader,
-    }].concat(loaders),
-  };
-}
+rule = {
+  test: /\.css$/,
+  include: [manifest.paths.src],
+  use: manifest.IS_PRODUCTION ? [ExtractTextPlugin.loader].concat(loaders) : ['style-loader'].concat(loaders),
+  sideEffects: true,
+};
 
-
-// ----------------------------
-// @Merging Development Loaders
-// ----------------------------
-
-if (manifest.IS_DEVELOPMENT) {
-  rule = {
-    test: /\.css$/,
-    use: [{
-      loader: 'style-loader',
-    }].concat(loaders),
-  };
-}
+module.exports = rule;
 
 
 // -----------------
