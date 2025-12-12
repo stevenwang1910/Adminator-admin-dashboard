@@ -23,6 +23,7 @@ const
 
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 
 // ------------------
 // @Entry Point Setup
@@ -72,11 +73,11 @@ module.exports = {
   // watch: !manifest.IS_PRODUCTION,
   entry,
   mode: manifest.NODE_ENV,
-  // output: {
-  //   path: manifest.paths.build,
-  //   publicPath: '',
-  //   filename: manifest.outputFiles.bundle,
-  // },
+  output: {
+    path: manifest.paths.build,
+    publicPath: '/',
+    filename: manifest.outputFiles.bundle,
+  },
   module: {
     rules,
   },
@@ -88,10 +89,6 @@ module.exports = {
   ignoreWarnings: [
     /Deprecation Warning/,
     /node_modules\/bootstrap/,
-    /repetitive deprecation warnings omitted/,
-    /red\(\) is deprecated/,
-    /green\(\) is deprecated/,
-    /blue\(\) is deprecated/,
-    /Global built-in functions are deprecated/,
+    /node_modules\/@popperjs\/core/,
   ],
 };

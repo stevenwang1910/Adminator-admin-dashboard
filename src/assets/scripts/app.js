@@ -15,17 +15,18 @@ import ChartComponent from './components/Chart';
 import '../styles/index.scss';
 
 // Import other modules that don't need immediate modernization
-import './fullcalendar';
-import './masonry';
-import './popover';
-import './scrollbar';
-import './search';
-import './skycons';
-import './vectorMaps';
-import './chat';
-import './email';
-import './googleMaps';
-import './ui';
+import './fullcalendar/index.js';
+import './masonry/index.js';
+import './popover/index.js';
+import './scrollbar/index.js';
+import './search/index.js';
+import './skycons/index.js';
+import './vectorMaps/index.js';
+import './chat/index.js';
+import './email/index.js';
+import './googleMaps/index.js';
+import './ui/index.js';
+import './members/index.js';
 
 class AdminatorApp {
   constructor() {

@@ -4,5 +4,5 @@ const
 
 module.exports = new ExtractTextPlugin({
   filename: manifest.outputFiles.css,
-  // allChunks: true,
+  chunkFilename: '[id].[contenthash].css',
 });
