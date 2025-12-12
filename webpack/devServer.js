@@ -37,7 +37,7 @@ const devServer = {
     watch: true,
   },
   historyApiFallback: true,
-  port: process.env.PORT ? parseInt(process.env.PORT, 10) : (manifest.IS_PRODUCTION ? 3001 : 4000),
+  port: process.env.PORT ? parseInt(process.env.PORT, 10) : (manifest.IS_PRODUCTION ? 3001 : 8200),
   compress: manifest.IS_PRODUCTION,
   client: {
     overlay: true,

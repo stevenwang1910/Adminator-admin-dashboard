@@ -28,13 +28,15 @@ const
   plugins  = [];
 
 plugins.push(
-  // new webpack.DefinePlugin({
-  //   'process.env': {
-  //     NODE_ENV: JSON.stringify(manifest.NODE_ENV),
-  //   },
-  // }),
+  new webpack.DefinePlugin({
+    'process.env': {
+      NODE_ENV: JSON.stringify(manifest.NODE_ENV),
+    },
+  }),
 
 
+  // CommonsChunkPlugin is removed in webpack 4+, use SplitChunksPlugin instead
+  // This configuration is now handled in optimization.splitChunks in webpack/config.js
   // new webpack.optimize.CommonsChunkPlugin({
   //   name: 'vendor',
   //   filename: manifest.outputFiles.vendor,

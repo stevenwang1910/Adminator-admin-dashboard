@@ -54,6 +54,17 @@ const resolve = {
 
 const optimization = {
   minimize: manifest.MINIFY,
+  splitChunks: {
+    chunks: 'all',
+    cacheGroups: {
+      vendor: {
+        test: /[\\/]node_modules[\\/]/,
+        name: 'vendor',
+        filename: manifest.outputFiles.vendor,
+        chunks: 'all',
+      },
+    },
+  },
 };
 
 if (manifest.MINIFY) {
@@ -72,11 +83,11 @@ module.exports = {
   // watch: !manifest.IS_PRODUCTION,
   entry,
   mode: manifest.NODE_ENV,
-  // output: {
-  //   path: manifest.paths.build,
-  //   publicPath: '',
-  //   filename: manifest.outputFiles.bundle,
-  // },
+  output: {
+    path: manifest.paths.build,
+    publicPath: '/',
+    filename: manifest.outputFiles.bundle,
+  },
   module: {
     rules,
   },
